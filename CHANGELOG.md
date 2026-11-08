@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- **Deprecated**: iExternal Libraries is now the External Libraries feature of [Storm Parity](https://marketplace.visualstudio.com/items?itemName=itemcoder.storm-parity). It reads `iextlibraries.includePaths` and `iextlibraries.intelephense.sync`, so nothing needs reconfiguring. A one-time notice offers to install it.
+
 ## 1.0.1
 
 - Name: **iExternal Libraries — PhpStorm Include Paths**.

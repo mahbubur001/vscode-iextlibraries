@@ -1,5 +1,11 @@
 # iExternal Libraries — PhpStorm Include Paths
 
+> **Deprecated:** iExternal Libraries is now the **External Libraries** feature of
+> [Storm Parity](https://marketplace.visualstudio.com/items?itemName=itemcoder.storm-parity), which also brings
+> PhpStorm's bookmarks, recent projects, clipboard history, changelists and more. Storm Parity reads your existing
+> `iextlibraries.*` settings, so nothing needs reconfiguring: install Storm Parity, then uninstall this extension.
+> This extension gets no further updates.
+
 PhpStorm's **External Libraries** for VS Code. Add folders that live outside your project — WordPress core,
 WooCommerce, a shared plugin, an SDK, PHP stubs — as **include paths**: browse them in an *External Libraries* view
 and let your PHP language server index them for completion, hover and *Go to Definition*. Nothing is copied or

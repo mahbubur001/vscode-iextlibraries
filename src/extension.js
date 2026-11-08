@@ -6,6 +6,26 @@ const { LibraryStore } = require('./libraries');
 const { LibraryTree } = require('./tree');
 
 const VIEW_ID = 'iextlibraries.libraries';
+const SUCCESSOR_ID = 'itemcoder.storm-parity';
+const MOVED_NOTICE_KEY = 'iextlibraries.movedNoticeShown';
+
+/**
+ * This extension now lives on as the External Libraries feature of Storm Parity. Tell the user once; Storm Parity
+ * reads the iextlibraries.* settings, so nothing has to be reconfigured.
+ * @param {vscode.ExtensionContext} context
+ */
+const announceMove = async (context) => {
+  if (context.globalState.get(MOVED_NOTICE_KEY)) return;
+  await context.globalState.update(MOVED_NOTICE_KEY, true);
+  const install = 'Install Storm Parity';
+  const choice = await vscode.window.showInformationMessage(
+    'iExternal Libraries is now part of Storm Parity (External Libraries feature). Your include paths carry over; this extension will get no further updates.',
+    install,
+    'Learn More',
+  );
+  if (choice === install) await vscode.commands.executeCommand('workbench.extensions.installExtension', SUCCESSOR_ID);
+  else if (choice === 'Learn More') await vscode.commands.executeCommand('extension.open', SUCCESSOR_ID);
+};
 
 /** PhpStorm's .idea/php.xml in a workspace folder, if any. */
 const phpStormConfigs = async () => {
@@ -119,6 +139,7 @@ function activate(context) {
   );
   void updateContext();
   void store.syncIntelephense();
+  void announceMove(context);
   return { store, tree };
 }
 

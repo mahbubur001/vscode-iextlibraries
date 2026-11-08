@@ -1,8 +1,8 @@
 {
   "name": "iextlibraries",
-  "displayName": "iExternal Libraries — PhpStorm Include Paths",
-  "description": "PhpStorm-style External Libraries for VS Code: add folders outside the project (WordPress core, shared plugins, SDKs, stubs) as include paths, browse them in an External Libraries view and index them for PHP completion and navigation — without touching the project.",
-  "version": "1.0.1",
+  "displayName": "iExternal Libraries (Deprecated: now in Storm Parity)",
+  "description": "Deprecated: this extension is now the External Libraries feature of Storm Parity (itemcoder.storm-parity), which reads your existing iextlibraries settings. PhpStorm-style External Libraries for VS Code: add folders outside the project (WordPress core, shared plugins, SDKs, stubs) as include paths, browse them in an External Libraries view and index them for PHP completion and navigation \u2014 without touching the project.",
+  "version": "1.1.0",
   "publisher": "itemcoder",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -44,7 +44,7 @@
     "commands": [
       {
         "command": "iextlibraries.add",
-        "title": "Add External Library…",
+        "title": "Add External Library\u2026",
         "category": "External Libraries",
         "icon": "$(add)"
       },
@@ -96,12 +96,12 @@
     "viewsWelcome": [
       {
         "view": "iextlibraries.libraries",
-        "contents": "Folders outside the project — WordPress core, shared plugins, SDKs — indexed for completion and navigation, like PhpStorm's External Libraries.\n[Add External Library](command:iextlibraries.add)",
+        "contents": "Folders outside the project \u2014 WordPress core, shared plugins, SDKs \u2014 indexed for completion and navigation, like PhpStorm's External Libraries.\n[Add External Library](command:iextlibraries.add)",
         "when": "workspaceFolderCount > 0 && !iextlibraries.hasPhpStormProject"
       },
       {
         "view": "iextlibraries.libraries",
-        "contents": "Folders outside the project — WordPress core, shared plugins, SDKs — indexed for completion and navigation, like PhpStorm's External Libraries.\n[Add External Library](command:iextlibraries.add)\nThis project has PhpStorm settings.\n[Import from PhpStorm](command:iextlibraries.importPhpStorm)",
+        "contents": "Folders outside the project \u2014 WordPress core, shared plugins, SDKs \u2014 indexed for completion and navigation, like PhpStorm's External Libraries.\n[Add External Library](command:iextlibraries.add)\nThis project has PhpStorm settings.\n[Import from PhpStorm](command:iextlibraries.importPhpStorm)",
         "when": "workspaceFolderCount > 0 && iextlibraries.hasPhpStormProject"
       },
       {
@@ -180,7 +180,7 @@
           },
           "default": [],
           "scope": "window",
-          "markdownDescription": "Folders outside the project shown under **External Libraries** and indexed for code intelligence (PhpStorm: *Settings → PHP → Include Path*). Absolute paths, `~/…`, or paths relative to the first workspace folder."
+          "markdownDescription": "Folders outside the project shown under **External Libraries** and indexed for code intelligence (PhpStorm: *Settings \u2192 PHP \u2192 Include Path*). Absolute paths, `~/\u2026`, or paths relative to the first workspace folder."
         },
         "iextlibraries.intelephense.sync": {
           "type": "boolean",
